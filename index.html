@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fdfdf9,#1d1f19);--ink:light-dark(#25271f,#f1f2e9);--soft:light-dark(#5f6356,#bfc3b2);--sand:light-dark(#eff0e7,#282b23);--line:light-dark(#cdd1bf,#4a4f41);--deep:light-dark(#d3d7c5,#363a2e);--blush:light-dark(#f6d9d3,#64443f);--serif:"Cormorant Garamond",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14vh}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(56px,8vw,112px) max(6vw,20px)}.in{max-width:1080px;margin:auto}.sand{background:var(--sand);--e:var(--sand);position:relative}
 .sand::before,.sand::after,footer::before{content:"";position:absolute;left:0;right:0;height:16px;bottom:calc(100% - 1px);background:radial-gradient(circle at 50% 100%,var(--e) 15.5px,transparent 16px) 50% 0/32px 16px repeat-x}
@@ -237,14 +237,14 @@ const party=h=>{for(let i=0;i<26;i++){const s=document.createElement('span'),a=i
 const io=new IntersectionObserver(es=>{for(const{target:e,isIntersecting:v}of es)if(v&&root.classList.contains('anim')){io.unobserve(e);if(e.matches('#awards h2'))setTimeout(party,350,e);else e.classList.add('go');if(e.matches('.fig'))count()}},{rootMargin:'0px 0px -4% 0px'});
 all('.r1,.r2,.fig,.dot,.gal figure,#awards h2').forEach(e=>io.observe(e));
 const past=all('.hero nav,.hero h1,.hero .say,.hero .me,.hero .who,section h2,.about p,.arch,.first>div:last-child,.fig,.story>div:not(.arch):not(.fig),.story>svg,.kit>h3,.tools>div,.pub,.talks>h3,.row,.path .dot,.path li>div,.cg>div,.mh svg,.gal figure,.rec li,.press h3,footer .in>*');
-const fade=on=>{const h=past.map(e=>{const r=e.getBoundingClientRect();return[r.bottom,Math.max(60,Math.min(220,r.height*.6))]});past.forEach((e,i)=>{const[b,d]=h[i],o=on?Math.max(0,Math.min(1,(b-8)/d)):1;e.style.opacity=o<1?o.toFixed(3):''})};
-let due=false;const moved=()=>{if(!due){due=true;requestAnimationFrame(()=>{due=false;swim();fade(root.classList.contains('anim'))})}};
+let fading=true;const fade=()=>{const H=innerHeight,y=scrollY,h=past.map(e=>{const r=e.getBoundingClientRect(),d=r.bottom+y,hero=e.closest('.stage'),pic=e.matches('.arch,.fig,svg:not(.dot),figure')&&r.height>H*.2,from=Math.min(d-4,hero?Math.min(d*.85,H*.66):Math.max(H*.28+r.height*.2,pic?Math.min(r.height*.95,H*.7):0)),to=Math.min(hero?H*.2:pic?r.height*.2:H*.05,from*.35);return fading?Math.max(0,Math.min(1,(r.bottom-to)/(from-to))):1});past.forEach((e,i)=>e.style.opacity=h[i]<1?(h[i]**1.3).toFixed(3):'')};
+let due=false;const moved=()=>{if(!due){due=true;requestAnimationFrame(()=>{due=false;swim();fade()})}};
 addEventListener('scroll',moved,{passive:true});addEventListener('resize',()=>{pace();moved()});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight||!root.classList.contains('anim'))return;for(const g of all('.hero .pal>g')){const b=g.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,d=Math.hypot(x,y)||1,m=Math.min(4,d/30);g.style.translate=`${x/d*m}px ${y/d*m}px`}},{passive:true});
 addEventListener('click',e=>{const m=e.target.closest('.pal,.dot,.cell,.bug,.stroll');if(!m||!root.classList.contains('anim'))return;for(let i=0;i<3;i++){const b=document.createElement('div');b.className='baby';b.innerHTML=ball(tint[i]);b.style.cssText=`left:${Math.min(root.clientWidth-70,Math.max(70,e.pageX))}px;top:${e.pageY}px;animation-delay:${i*.09}s;--dx:${(i-1)*48+R()*16-8}px;--ro:${(i-1)*25}deg`;b.onanimationend=()=>b.remove();document.body.append(b)}});
 const sw=document.createElement('button');sw.type='button';document.querySelector('.ends').append(sw);
-const motion=on=>{root.classList.toggle('anim',on);root.classList.toggle('still',!on);sw.textContent=on?'Pause animations':'Play animations';run=on;label();if(on){pace();swim()}fade(on)};
-sw.onclick=()=>motion(!root.classList.contains('anim'));motion(!calm);
+const motion=on=>{root.classList.toggle('anim',on);root.classList.toggle('still',!on);sw.textContent=on?'Pause animations':'Play animations';run=on;label();if(on){pace();swim()}fade()};
+sw.onclick=()=>{fading=!root.classList.contains('anim');motion(fading)};motion(!calm);
 }</script>
 </body>
 </html>
