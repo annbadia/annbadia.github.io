@@ -172,6 +172,31 @@ footer{--e:light-dark(#3f4337,#13150f);position:relative;background:var(--e);col
 <div class="ends"><span>Ann Badia, Pittsburgh</span><a href="https://cheme.engineering.cmu.edu/research-groups/niepa-lab.html">Niepa µBioInterface Lab</a><a href="#top">Back to top</a></div>
 </div></footer>
 
+<style id="motion">
+.path{position:relative}
+.anim :is(.pal,.tooth) circle[r="2.4"],.anim .dot g circle,.anim #chains circle[r="2.6"]{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+.anim .path li:nth-child(3n) .dot g circle,.anim #chains .cell:nth-child(3n) circle{animation-delay:-1.7s!important}.anim .path li:nth-child(3n+1) .dot g circle,.anim #chains .cell:nth-child(3n+1) circle{animation-delay:-3.1s!important}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.anim .pal>path:first-child{transform-box:fill-box;transform-origin:100% 50%;animation:tail .7s ease-in-out infinite alternate}@keyframes tail{to{transform:scaleY(-1)}}
+.anim .pal g{transition:translate .25s ease-out}
+.anim .go .cell{transform-box:fill-box;transform-origin:50% 50%;animation:bud .55s cubic-bezier(.3,1.5,.6,1) calc(.3s + var(--i)*.24s) backwards}@keyframes bud{from{opacity:0;transform:translateX(-26px) scale(.3)}}
+.anim .go .strand{animation:sway 3.4s ease-in-out calc(var(--r)*-.9s) infinite alternate}@keyframes sway{from{transform:translate(-5px,-3px)}to{transform:translate(5px,3px)}}
+.anim .go .bug{animation:creep 1.1s ease-out calc(.3s + var(--i)*.22s) backwards}@keyframes creep{from{opacity:0;transform:translateY(-70px)}}
+.anim .go .bug g{animation:jig 1.5s ease-in-out calc(var(--i)*-.37s) infinite alternate}@keyframes jig{from{transform:translate(-1.5px,1.5px)}to{transform:translate(1.5px,-1.5px)}}
+.anim .fig.go{animation:slide 1s cubic-bezier(.2,.8,.3,1) backwards}@keyframes slide{from{clip-path:inset(0 70% 0 0 round 0 999px 999px 0)}to{clip-path:inset(0 0 0 0 round 0 999px 999px 0)}}
+.anim .dot.go{animation:pop .6s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes pop{from{transform:scale(.2)}}
+.anim .path::before{content:"";position:absolute;top:0;left:calc(50% - 22px);width:44px;height:var(--p,0px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 62'%3E%3Crect x='2' y='2' width='32' height='58' rx='16' fill='%23f0c3bb'/%3E%3Cg fill='%2325271f'%3E%3Ccircle cx='12' cy='38' r='2.6'/%3E%3Ccircle cx='24' cy='38' r='2.6'/%3E%3C/g%3E%3Cpath d='M14.500 43q3.500 4 7 0' fill='none' stroke='%2325271f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 50% 100%/31px 53px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='64'%3E%3Cpath d='M12 0C26 16 26 16 12 32S-2 48 12 64' fill='none' stroke='%237f8763' stroke-width='5'/%3E%3C/svg%3E") 50% 0/24px 64px repeat-y}
+@media(max-width:700px){.anim .path::before{left:8px}}
+.anim .gal figure.go{animation:photo .8s cubic-bezier(.2,.8,.3,1) backwards}.anim .gal figure.go:nth-child(even){--t:2.5deg}@keyframes photo{from{opacity:0;transform:translateY(34px) rotate(var(--t,-2.5deg))}}
+.anim .gal img{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.anim .gal figure:hover img{transform:translateY(-5px) rotate(-.7deg)}
+.lane{position:absolute;left:0;right:0;bottom:calc(100% + 13px);height:62px;overflow:hidden;pointer-events:none}.stroll{display:none}.anim .stroll{display:block;position:absolute;left:0;bottom:0;pointer-events:auto;width:34px;height:34px;z-index:1;animation:walk var(--d) linear var(--w,0s) infinite}.stroll svg{display:block;width:100%;overflow:visible;transform-origin:50% 100%;animation:hop .8s linear infinite}
+@keyframes walk{from{transform:translateX(var(--x))}to{transform:translateX(calc(var(--x) + var(--l)))}}@keyframes hop{0%,100%{transform:scale(1.1,.86);animation-timing-function:ease-out}50%{transform:translateY(-15px);animation-timing-function:ease-in}}
+.anim :is(.pal,.dot,.cell,.bug,.stroll){cursor:pointer}
+.baby{position:absolute;width:30px;height:30px;margin:-15px;z-index:9;pointer-events:none;animation:float 1.9s ease-out forwards}@keyframes float{0%{transform:scale(.2)}25%{transform:translate(calc(var(--dx)*.4),-26px) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),-130px) scale(.9) rotate(var(--ro))}}
+#awards h2{position:relative}.fete{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);border-radius:99px;pointer-events:none;animation:fete 1.5s cubic-bezier(.1,.7,.4,1) forwards}@keyframes fete{from{transform:scale(.2)}60%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.ends button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+</style>
 <script>{
 const face=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-7" r="2.6" fill="#25271f"/><circle cx="7" r="2.6" fill="#25271f"/><path d="M-3.5 3.5q3.5 4 7 0" fill="none" stroke="#25271f" stroke-width="2" stroke-linecap="round"/><ellipse cx="-12.5" cy="4.5" rx="3.2" ry="2.2" fill="#e08f84"/><ellipse cx="12.5" cy="4.5" rx="3.2" ry="2.2" fill="#e08f84"/></g>`;
 const $=i=>document.getElementById(i),R=Math.random,N=7,notes={rrt:'Cells run, back up, then head off in a new direction.',swim:'Cells push forward in long, gently curving paths.',brown:'Cells jiggle in place, nudged by the water around them.'};
@@ -197,9 +222,29 @@ $('pause').onclick=()=>{run=!run;label()};
 let seen=true,last=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('cap'));
 const tick=t=>{if(run&&seen&&t-last>15){last=t;cells.forEach(step);draw()}requestAnimationFrame(tick)};
 seed();label();requestAnimationFrame(tick);
-const chain=(x,y,n,b,col)=>Array.from({length:n},(_,i)=>{const cx=x+i*36,cy=y+Math.sin(i*b)*9;return `<circle cx="${cx}" cy="${cy}" r="20" fill="${col}"/>`+face(cx,cy-1,.85)}).join('');
+let strand=0;const chain=(x,y,n,b,col)=>`<g class="strand" style="--r:${strand++}">`+Array.from({length:n},(_,i)=>{const cx=x+i*36,cy=y+Math.sin(i*b)*9;return `<g class="cell" style="--i:${i+strand*.6}"><circle cx="${cx}" cy="${cy}" r="20" fill="${col}"/>`+face(cx,cy-1,.85)+'</g>'}).join('')+'</g>';
 $('chains').innerHTML=chain(150,44,7,.9,'#b9bfa3')+chain(92,104,4,.8,'#f0c3bb')+chain(268,108,5,1,'#d3d7c5')+chain(112,170,8,.7,'#b9bfa3')+chain(190,232,5,.9,'#f0c3bb');
-$('pocket').innerHTML=[[150,122],[158,142],[154,162],[167,170],[166,192],[176,206],[173,228],[370,122],[362,142],[366,162],[353,170],[354,192],[344,206],[347,228]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/><circle cx="${x-3}" cy="${y-1}" r="1.5" fill="#fff"/><circle cx="${x+3}" cy="${y-1}" r="1.5" fill="#fff"/>`).join('');
+$('pocket').innerHTML=[[150,122],[158,142],[154,162],[167,170],[166,192],[176,206],[173,228],[370,122],[362,142],[366,162],[353,170],[354,192],[344,206],[347,228]].map(([x,y],i)=>`<g class="bug" style="--i:${6-i%7}"><g><circle cx="${x}" cy="${y}" r="9"/><circle cx="${x-3}" cy="${y-1}" r="1.5" fill="#fff"/><circle cx="${x+3}" cy="${y-1}" r="1.5" fill="#fff"/></g></g>`).join('');
+/*motion*/
+const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,all=q=>[...document.querySelectorAll(q)];
+const ball=(c,k=1)=>`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="${c}"/>${face(30,29,1.15*k)}</svg>`,tint=['#f0c3bb','#b9bfa3','#d3d7c5'];
+for(const[i,q]of['#about','#publications','#press','footer'].entries()){const e=document.createElement('div');e.className='stroll';e.innerHTML=ball(tint[i%2]);const n=document.createElement('div');n.className='lane';n.append(e);document.querySelector(q).append(n)}
+const path=document.querySelector('.path'),fig=document.querySelector('.fig b');
+const pace=()=>{const w=root.clientWidth,l=Math.ceil((w+110)/32)*32;all('.stroll').forEach((e,i)=>{e.style.setProperty('--x',(w/2%32)-64-17+'px');e.style.setProperty('--l',l+'px');e.style.setProperty('--d',l/40+'s');e.style.setProperty('--w',-.8*Math.round(l/32*(.18+i*.23))+'s')})};
+const swim=()=>{const r=path.getBoundingClientRect(),end=path.lastElementChild.offsetTop+34;path.style.setProperty('--p',Math.max(0,Math.min(end,innerHeight*.62-r.top))+'px')};
+const count=()=>{const t0=performance.now(),f=t=>{const k=root.classList.contains('anim')?Math.min(1,Math.max(0,(t-t0)/1700)):1;fig.textContent=Math.round(91*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const party=h=>{for(let i=0;i<26;i++){const s=document.createElement('span'),a=i/26*6.283,d=90+R()*150;s.className='fete';s.setAttribute('aria-hidden','true');s.style.cssText=`--s:${8+R()*14}px;--dx:${Math.cos(a)*d*Math.min(1.5,root.clientWidth/500-.08)}px;--dy:${Math.sin(a)*d*.75}px;background:${['#f0c3bb','#b9bfa3','#8d9379','#e9a59b'][i%4]}`;s.onanimationend=()=>s.remove();h.append(s)}};
+const io=new IntersectionObserver(es=>{for(const{target:e,isIntersecting:v}of es)if(v&&root.classList.contains('anim')){io.unobserve(e);if(e.matches('#awards h2'))setTimeout(party,350,e);else e.classList.add('go');if(e.matches('.fig'))count()}},{rootMargin:'0px 0px -4% 0px'});
+all('.r1,.r2,.fig,.dot,.gal figure,#awards h2').forEach(e=>io.observe(e));
+const past=all('.hero nav,.hero h1,.hero .say,.hero .me,.hero .who,section h2,.about p,.arch,.first>div:last-child,.fig,.story>div:not(.arch):not(.fig),.story>svg,.kit>h3,.tools>div,.pub,.talks>h3,.row,.path .dot,.path li>div,.cg>div,.mh svg,.gal figure,.rec li,.press h3,footer .in>*');
+const fade=on=>{const h=past.map(e=>{const r=e.getBoundingClientRect();return[r.bottom,Math.max(60,Math.min(220,r.height*.6))]});past.forEach((e,i)=>{const[b,d]=h[i],o=on?Math.max(0,Math.min(1,(b-8)/d)):1;e.style.opacity=o<1?o.toFixed(3):''})};
+let due=false;const moved=()=>{if(!due){due=true;requestAnimationFrame(()=>{due=false;swim();fade(root.classList.contains('anim'))})}};
+addEventListener('scroll',moved,{passive:true});addEventListener('resize',()=>{pace();moved()});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight||!root.classList.contains('anim'))return;for(const g of all('.hero .pal>g')){const b=g.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,d=Math.hypot(x,y)||1,m=Math.min(4,d/30);g.style.translate=`${x/d*m}px ${y/d*m}px`}},{passive:true});
+addEventListener('click',e=>{const m=e.target.closest('.pal,.dot,.cell,.bug,.stroll');if(!m||!root.classList.contains('anim'))return;for(let i=0;i<3;i++){const b=document.createElement('div');b.className='baby';b.innerHTML=ball(tint[i]);b.style.cssText=`left:${Math.min(root.clientWidth-70,Math.max(70,e.pageX))}px;top:${e.pageY}px;animation-delay:${i*.09}s;--dx:${(i-1)*48+R()*16-8}px;--ro:${(i-1)*25}deg`;b.onanimationend=()=>b.remove();document.body.append(b)}});
+const sw=document.createElement('button');sw.type='button';document.querySelector('.ends').append(sw);
+const motion=on=>{root.classList.toggle('anim',on);root.classList.toggle('still',!on);sw.textContent=on?'Pause animations':'Play animations';run=on;label();if(on){pace();swim()}fade(on)};
+sw.onclick=()=>motion(!root.classList.contains('anim'));motion(!calm);
 }</script>
 </body>
 </html>
